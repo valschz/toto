@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J'ai 97 ans ! 🎉 Rendez-vous à Nanterre</title>
+  <meta name="description" content="Je fête mes 97 ans ! Rendez-vous au 14 rue du Presbytère, 92000 Nanterre.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="J'ai 97 ans ! 🎉">
+  <meta property="og:description" content="Rendez-vous au 14 rue du Presbytère à Nanterre. Venez nombreux !">
+  <meta name="theme-color" content="#ff3d9a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff3d9a;
+      --orange: #ff9f1c;
+      --yellow: #ffe14d;
+      --mint: #35f0c2;
+      --purple: #6b2bff;
+      --ink: #1a0b2e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 500;
+      color: var(--ink);
+      background:
+        radial-gradient(rgba(255,255,255,.35) 2px, transparent 2.5px) 0 0 / 26px 26px,
+        linear-gradient(135deg, var(--pink), var(--orange) 30%, var(--yellow) 50%, var(--mint) 75%, var(--purple));
+      background-size: 26px 26px, 300% 300%;
+      animation: bg 16s ease-in-out infinite;
+    }
+    @keyframes bg {
+      0%, 100% { background-position: 0 0, 0% 50%; }
+      50% { background-position: 0 0, 100% 50%; }
+    }
+
+    /* Emojis qui flottent en fond */
+    .floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .floaters span {
+      position: absolute;
+      bottom: -20vh;
+      left: var(--x);
+      font-size: var(--s);
+      animation: rise var(--d) linear infinite;
+      animation-delay: var(--w);
+      filter: drop-shadow(4px 4px 0 rgba(26,11,46,.25));
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-140vh) rotate(360deg); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 5vh 1.2rem 5rem;
+      text-align: center;
+    }
+
+    .party {
+      display: flex;
+      justify-content: center;
+      gap: .2em;
+      font-size: clamp(4.5rem, 17vw, 10rem);
+      line-height: 1;
+    }
+    .party span { display: inline-block; animation: wiggle 1.6s ease-in-out infinite; }
+    .party span:nth-child(2) { animation-delay: .2s; font-size: 1.25em; }
+    .party span:nth-child(3) { animation-delay: .4s; }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(10deg) scale(1.12); }
+    }
+
+    .kicker {
+      margin: 0;
+      display: inline-block;
+      padding: .45em 1.1em;
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-size: clamp(.95rem, 3.5vw, 1.3rem);
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 999px;
+      transform: rotate(-3deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-weight: 400;
+      line-height: .85;
+    }
+    h1 .num {
+      display: block;
+      font-size: clamp(9rem, 42vw, 22rem);
+      color: var(--yellow);
+      -webkit-text-stroke: clamp(4px, 1.2vw, 9px) var(--ink);
+      paint-order: stroke fill;
+      text-shadow: .06em .06em 0 var(--pink), .12em .12em 0 var(--ink);
+      transform: rotate(-4deg);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    h1 .ans {
+      display: inline-block;
+      margin-top: .3em;
+      font-size: clamp(2.6rem, 11vw, 5.5rem);
+      color: #fff;
+      -webkit-text-stroke: clamp(2px, .6vw, 4px) var(--ink);
+      paint-order: stroke fill;
+      text-shadow: .07em .07em 0 var(--purple);
+      transform: rotate(3deg);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(-2deg) scale(1.04); }
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 34ch;
+      font-size: clamp(1.3rem, 4.6vw, 2rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .date {
+      margin: 0;
+      padding: .5em 1.2em;
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      background: var(--mint);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.2rem;
+      width: min(940px, 100%);
+      margin-top: 1rem;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.4rem 1.6rem 2rem;
+      background: #fff;
+      border: 5px solid var(--ink);
+      border-radius: 30px;
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+    .card:nth-child(1) { transform: rotate(-1.5deg); }
+    .card:nth-child(2) { transform: rotate(1.5deg); background: var(--yellow); }
+    .card .sticker {
+      position: absolute;
+      top: -.55em;
+      left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      font-size: 4.5rem;
+      line-height: 1;
+      filter: drop-shadow(4px 4px 0 rgba(26,11,46,.3));
+    }
+    .card h2 {
+      margin: .6rem 0 .8rem;
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--purple);
+    }
+    .card:nth-child(2) h2 { color: var(--ink); }
+    .addr {
+      margin: 0 0 1.6rem;
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .addr small { display: block; font-size: .7em; font-weight: 500; opacity: .75; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5em;
+      padding: .85em 1.4em;
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-size: clamp(.9rem, 3.4vw, 1.05rem);
+      color: #fff;
+      text-decoration: none;
+      background: var(--purple);
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover, .btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--ink); }
+    .btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+    .qr-link { display: inline-block; }
+    .qr {
+      display: block;
+      width: min(250px, 66vw);
+      height: auto;
+      padding: 10px;
+      background: #fff;
+      border: 5px solid var(--ink);
+      border-radius: 20px;
+      image-rendering: pixelated;
+    }
+    .qr-hint { margin: 1rem 0 0; font-size: 1.1rem; font-weight: 700; }
+
+    footer {
+      font-family: "Bungee", "Fredoka", sans-serif;
+      font-size: clamp(1.6rem, 7vw, 3rem);
+      line-height: 1.1;
+      color: #fff;
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 4px 4px 0 var(--ink);
+    }
+    footer .big { display: block; font-size: 1.8em; -webkit-text-stroke: 0; text-shadow: none; margin-bottom: .1em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .floaters { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floaters" aria-hidden="true">
+    <span style="--x:4%;--s:3.2rem;--d:13s;--w:-2s">🎈</span>
+    <span style="--x:14%;--s:2.4rem;--d:10s;--w:-7s">🎉</span>
+    <span style="--x:24%;--s:3.8rem;--d:16s;--w:-11s">🎂</span>
+    <span style="--x:33%;--s:2.6rem;--d:12s;--w:-4s">✨</span>
+    <span style="--x:42%;--s:3.4rem;--d:15s;--w:-9s">🥳</span>
+    <span style="--x:52%;--s:2.8rem;--d:11s;--w:-1s">🍾</span>
+    <span style="--x:61%;--s:3.6rem;--d:14s;--w:-6s">🎁</span>
+    <span style="--x:70%;--s:2.5rem;--d:9s;--w:-3s">🪩</span>
+    <span style="--x:79%;--s:3.3rem;--d:13s;--w:-10s">🎈</span>
+    <span style="--x:88%;--s:2.7rem;--d:12s;--w:-5s">🥂</span>
+    <span style="--x:95%;--s:3.5rem;--d:17s;--w:-13s">🎊</span>
+    <span style="--x:9%;--s:2.9rem;--d:18s;--w:-15s">🌟</span>
+    <span style="--x:47%;--s:2.3rem;--d:19s;--w:-16s">🎊</span>
+    <span style="--x:83%;--s:3rem;--d:20s;--w:-18s">🍰</span>
+  </div>
+
+  <main>
+    <div class="party" aria-hidden="true"><span>🎉</span><span>🎂</span><span>🥳</span></div>
+
+    <p class="kicker">Ouvrez grand vos agendas !</p>
+
+    <h1><span class="num">97</span><span class="ans">ans !</span></h1>
+
+    <p class="lead">Je fête mes 97 ans et vous êtes tous invités à faire la fête avec moi ! 🎈</p>
+
+    <p class="date">📅 Semaine du 7 décembre</p>
+
+    <div class="cards">
+      <section class="card">
+        <div class="sticker" aria-hidden="true">📍</div>
+        <h2>Le rendez-vous</h2>
+        <p class="addr">14 rue du Presbytère<small>92000 Nanterre</small></p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=14%20rue%20du%20Presbyt%C3%A8re%2C%2092000%20Nanterre" target="_blank" rel="noopener">Ouvrir dans Maps <span aria-hidden="true">🗺️</span></a>
+      </section>
+
+      <section class="card">
+        <div class="sticker" aria-hidden="true">📱</div>
+        <h2>Scannez-moi !</h2>
+        <a class="qr-link" href="https://www.google.com/maps/search/?api=1&amp;query=14%20rue%20du%20Presbyt%C3%A8re%2C%2092000%20Nanterre" target="_blank" rel="noopener">
+          <img class="qr" src="qr.svg" width="250" height="250" alt="QR code vers l'adresse sur Google Maps : 14 rue du Presbytère, 92000 Nanterre">
+        </a>
+        <p class="qr-hint">Le QR code vous emmène tout droit à la fête 👉 🎂</p>
+      </section>
+    </div>
+
+    <footer><span class="big" aria-hidden="true">🥂🪩🥂</span>Venez nombreux !</footer>
+  </main>
+</body>
+</html>
